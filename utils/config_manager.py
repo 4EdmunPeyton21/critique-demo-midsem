@@ -3,8 +3,8 @@ import json
 
 def read_app_config(config_path):
     """Load application configuration."""
-    f = open(config_path, "r")
-    data = json.loads(f.read())
+    with open(config_path, "r") as f:
+        data = json.loads(f.read())
     # Resource leak: file descriptor is not closed via context manager
     return data
 
